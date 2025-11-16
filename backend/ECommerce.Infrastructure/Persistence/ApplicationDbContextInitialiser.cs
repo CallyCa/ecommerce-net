@@ -13,11 +13,11 @@ namespace ECommerce.Infrastructure.Persistence;
 
 public class ApplicationDbContextInitialiser
 {
-    private readonly ILogger _logger;
+    private readonly ILogger<ApplicationDbContextInitialiser> _logger;
     private readonly ApplicationDbContext _context;
     private readonly UserManager<AppUser> _userManager;
 
-    public ApplicationDbContextInitialiser(ILogger logger, ApplicationDbContext context, UserManager<AppUser> userManager)
+    public ApplicationDbContextInitialiser(ILogger<ApplicationDbContextInitialiser> logger, ApplicationDbContext context, UserManager<AppUser> userManager)
     {
         _logger = logger;
         _context = context;
@@ -56,7 +56,7 @@ public class ApplicationDbContextInitialiser
             }
             if (!await _context.ProductBranches.AnyAsync())
             {
-                var branchesData = File.ReadAllText("../Ecommerce.Infrastructure/Persistence/SeedData/branches.json");
+                var branchesData = File.ReadAllText("../ECommerce.Infrastructure/Persistence/SeedData/branches.json");
 
                 var brands = JsonSerializer.Deserialize<List<ProductBranch>>(branchesData);
 
@@ -69,7 +69,7 @@ public class ApplicationDbContextInitialiser
             }
             if (!await _context.ProductTypes.AnyAsync())
             {
-                var typesData = File.ReadAllText("../Ecommerce.Infrastructure/Persistence/SeedData/types.json");
+                var typesData = File.ReadAllText("../ECommerce.Infrastructure/Persistence/SeedData/types.json");
 
                 var types = JsonSerializer.Deserialize<List<ProductType>>(typesData);
 
@@ -83,7 +83,7 @@ public class ApplicationDbContextInitialiser
             }
             if (!await _context.Products.AnyAsync())
             {
-                var productsData = File.ReadAllText("../Ecommerce.Infrastructure/Persistence/SeedData/products.json");
+                var productsData = File.ReadAllText("../ECommerce.Infrastructure/Persistence/SeedData/products.json");
 
                 var products = JsonSerializer.Deserialize<List<Product>>(productsData);
 
@@ -96,7 +96,7 @@ public class ApplicationDbContextInitialiser
             }
             if (!await _context.Images.AnyAsync())
             {
-                var imagesData = File.ReadAllText("../Ecommerce.Infrastructure/Persistence/SeedData/images.json");
+                var imagesData = File.ReadAllText("../ECommerce.Infrastructure/Persistence/SeedData/images.json");
 
                 var images = JsonSerializer.Deserialize<List<Image>>(imagesData);
 
